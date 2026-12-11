@@ -18,7 +18,15 @@
         --ink: #1b1b19;
         --muted: #5d5c56;
         --accent: #c23a2a;
+        --accent-deep: #a52e20;
+        --accent-soft: rgba(194, 58, 42, 0.12);
         --line: rgba(27, 27, 25, 0.14);
+        --track: rgba(27, 27, 25, 0.07);
+        --btn-edge: rgba(27, 27, 25, 0.32);
+        --btn-shadow: 0 4px 0 var(--btn-edge), 0 10px 18px rgba(27, 27, 25, 0.16);
+        --btn-shadow-hover: 0 6px 0 var(--btn-edge), 0 14px 24px rgba(27, 27, 25, 0.20);
+        --btn-shadow-active: 0 1px 0 var(--btn-edge), 0 4px 8px rgba(27, 27, 25, 0.14);
+        --accent-edge: rgba(90, 22, 13, 0.9);
         --shadow: 0 10px 28px rgba(27, 27, 25, 0.18);
         --bar: #1b1b19;
         --bar-ink: #f4f2ec;
@@ -30,7 +38,15 @@
           --ink: #ece9e2;
           --muted: #a3a099;
           --accent: #e0523d;
+          --accent-deep: #c23a2a;
+          --accent-soft: rgba(224, 82, 61, 0.18);
           --line: rgba(236, 233, 226, 0.16);
+          --track: rgba(236, 233, 226, 0.08);
+          --btn-edge: rgba(0, 0, 0, 0.65);
+          --btn-shadow: 0 4px 0 var(--btn-edge), 0 10px 18px rgba(0, 0, 0, 0.45);
+          --btn-shadow-hover: 0 6px 0 var(--btn-edge), 0 14px 24px rgba(0, 0, 0, 0.55);
+          --btn-shadow-active: 0 1px 0 var(--btn-edge), 0 4px 8px rgba(0, 0, 0, 0.4);
+          --accent-edge: rgba(60, 14, 8, 0.95);
           --shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
           --bar: #ece9e2;
           --bar-ink: #1b1b19;
@@ -53,31 +69,65 @@
       .intro a { color: inherit; }
       .langs {
         display: inline-flex; flex-wrap: wrap; gap: 4px;
-        margin: 22px 0 0; padding: 4px;
-        border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+        margin: 22px 0 0; padding: 5px;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--track);
+        box-shadow: inset 0 1px 3px rgba(27, 27, 25, 0.08);
       }
       .langBtn {
-        padding: 8px 16px; border: 0; border-radius: 999px;
+        min-height: 42px; padding: 9px 22px; border: 0; border-radius: 999px;
         background: transparent; color: var(--muted);
-        font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+        font: inherit; font-size: .94rem; font-weight: 600; letter-spacing: .01em;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+        transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
       }
       .langBtn:hover { color: var(--ink); }
-      .langBtn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      .langBtn:active { transform: translateY(2px) scale(.98); }
+      .langBtn[aria-pressed="true"] {
+        background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+        color: #fff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 0 var(--accent-edge), 0 6px 12px rgba(27, 27, 25, 0.22);
+      }
+      .langBtn[aria-pressed="true"]:active {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--accent-edge), 0 3px 6px rgba(27, 27, 25, 0.2);
+      }
       .controls {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-        margin: 16px 0 26px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+        margin: 18px 0 28px;
       }
       .btn {
-        padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px;
-        background: transparent; color: var(--ink);
-        font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 48px; padding: 12px 22px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--card); color: var(--ink);
+        font: inherit; font-size: .95rem; font-weight: 600; letter-spacing: .01em;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+        box-shadow: var(--btn-shadow);
+        transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
       }
-      .btn:hover { border-color: var(--muted); }
+      .btn svg { width: 17px; height: 17px; flex: none; fill: currentColor; }
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--muted);
+        box-shadow: var(--btn-shadow-hover);
+      }
+      .btn:active { transform: translateY(3px) scale(.98); box-shadow: var(--btn-shadow-active); }
       .btn:focus-visible, .langBtn:focus-visible, .playBtn:focus-visible, .barBtn:focus-visible {
-        outline: 3px solid var(--ink); outline-offset: 3px;
+        outline: 3px solid var(--accent-soft); outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--accent);
       }
-      .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-      .btn.primary:hover { filter: brightness(1.08); }
+      .btn.primary {
+        padding: 12px 26px;
+        background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+        border-color: transparent; color: #fff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 0 var(--accent-edge), 0 10px 18px rgba(27, 27, 25, 0.22);
+      }
+      .btn.primary:hover {
+        border-color: transparent;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 0 var(--accent-edge), 0 14px 24px rgba(27, 27, 25, 0.26);
+      }
+      .btn.primary:active {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--accent-edge), 0 4px 8px rgba(27, 27, 25, 0.2);
+      }
       .grid {
         display: grid; gap: 22px 18px;
         grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -91,12 +141,32 @@
       .card.active .cover { outline: 3px solid var(--accent); outline-offset: 2px; }
       .playBtn {
         position: absolute; right: 10px; bottom: 10px;
-        width: 52px; height: 52px; border: 0; border-radius: 50%;
-        background: var(--accent); color: #fff; cursor: pointer;
+        width: 52px; height: 52px; border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94); color: var(--accent); cursor: pointer;
         display: inline-flex; align-items: center; justify-content: center;
-        box-shadow: var(--shadow);
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 0 rgba(27, 27, 25, 0.28), 0 10px 20px rgba(27, 27, 25, 0.35);
+        transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
       }
-      .playBtn:hover { filter: brightness(1.08); }
+      .playBtn:hover {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 0 rgba(27, 27, 25, 0.28), 0 14px 24px rgba(27, 27, 25, 0.38);
+      }
+      .playBtn:active {
+        transform: translateY(2px) scale(.97);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 rgba(27, 27, 25, 0.28), 0 4px 10px rgba(27, 27, 25, 0.3);
+      }
+      .card.active .playBtn {
+        background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+        border-color: transparent; color: #fff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 0 rgba(90, 22, 13, 0.85), 0 10px 20px rgba(27, 27, 25, 0.35);
+      }
+      .card.active .playBtn:hover {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 0 rgba(90, 22, 13, 0.85), 0 14px 24px rgba(27, 27, 25, 0.38);
+      }
+      .card.active .playBtn:active {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 rgba(90, 22, 13, 0.85), 0 4px 10px rgba(27, 27, 25, 0.3);
+      }
       .playBtn svg { width: 24px; height: 24px; fill: currentColor; }
       h2 {
         margin: 12px 0 0; font-size: 1.02rem; line-height: 1.2; letter-spacing: -0.01em;
@@ -134,11 +204,34 @@
       .barSub { margin: 2px 0 0; font-size: .85rem; opacity: .75; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .barBtn {
         flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%;
-        background: var(--accent); color: #fff; cursor: pointer;
+        background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+        color: #fff; cursor: pointer;
         display: inline-flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 0 rgba(90, 22, 13, 0.9), 0 8px 16px rgba(0, 0, 0, 0.35);
+        transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+      }
+      .barBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 0 rgba(90, 22, 13, 0.9), 0 12px 20px rgba(0, 0, 0, 0.4);
+      }
+      .barBtn:active {
+        transform: translateY(2px) scale(.97);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 rgba(90, 22, 13, 0.9), 0 4px 8px rgba(0, 0, 0, 0.3);
       }
       .barBtn svg { width: 24px; height: 24px; fill: currentColor; }
-      .barBtn.next { width: 44px; height: 44px; background: transparent; color: var(--bar-ink); }
+      .barBtn.next {
+        width: 46px; height: 46px; background: transparent; color: var(--bar-ink);
+        box-shadow: none;
+      }
+      .barBtn.next:hover { background: var(--accent-soft); box-shadow: none; }
+      .barBtn.next:active { background: var(--accent-soft); box-shadow: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .langBtn, .playBtn, .barBtn { transition: none; }
+        .btn:hover, .btn:active, .langBtn:active,
+        .playBtn:hover, .playBtn:active,
+        .barBtn:hover, .barBtn:active { transform: none; }
+      }
       @media (max-width: 520px) {
         body { padding: 24px 14px calc(32px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
@@ -157,8 +250,8 @@
       </div>
 
       <div class="controls">
-        <button class="btn primary" id="playAll" type="button">&#9654; Play all</button>
-        <button class="btn" id="shuffle" type="button">&#8646; Shuffle</button>
+        <button class="btn primary" id="playAll" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play all</button>
+        <button class="btn" id="shuffle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>Shuffle</button>
       </div>
 
       <section id="panel-french" aria-label="French songs"><div class="grid" id="tracks-french"></div></section>

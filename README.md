@@ -4,7 +4,7 @@ A tiny free music player: **French and Spanish — 23 songs each, 46 total**, al
 
 - Pick a language at the top — French or Spanish. Both languages are pre-loaded when the page opens, so switching is instant: it just shows the other panel, no new page, no re-render. A song keeps playing if you switch languages mid-track.
 - Every track plays right on the page, streaming from the [Free Music Archive](https://freemusicarchive.org/), and keeps going through the grid in order — or shuffled — within its language. No YouTube-only tracks.
-- **Play all** plays the whole grid in order; **Shuffle** starts a random track and keeps picking randomly; a now-playing bar sits at the bottom with pause and next.
+- **Play all** plays the whole grid in order; buttons are raised 3D-style, with gradient fills, layered shadows, a hover lift and a press-down effect. **Shuffle** starts a random track and keeps picking randomly; a now-playing bar sits at the bottom with pause and next.
 - No search.
 - No ads, no account, no sign-in. Just open and press play.
 
