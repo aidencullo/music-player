@@ -2,7 +2,7 @@
 
 A tiny free music player: **French, Spanish, Portuguese and Arabic — 23 songs each, 92 total**, all in a grid, all available at once instead of a daily pick. French is the default.
 
-- Pick a language at the top — French, Spanish, Portuguese or Arabic. All four languages are pre-loaded when the page opens, so switching is instant: it just shows the other panel, no new page, no re-render. A song keeps playing if you switch languages mid-track.
+- Pick a language at the top — Français, Español, Português or العربية. The page itself speaks the language of the music: heading, intro, buttons, footer, track descriptions, now-playing/paused status, errors and accessibility labels all switch, and Arabic flips the layout right-to-left. All four languages are pre-loaded when the page opens, so switching is instant: it just shows the other panel, no new page, no re-render. A song keeps playing if you switch languages mid-track.
 - Every track plays right on the page, streaming from the [Free Music Archive](https://freemusicarchive.org/), and keeps going through the grid in order — or shuffled — within its language. No YouTube-only tracks.
 - **Play all** plays the whole grid in order; buttons are raised 3D-style, with gradient fills, layered shadows, a hover lift and a press-down effect. **Shuffle** starts a random track and keeps picking randomly; a now-playing bar sits at the bottom with pause and next.
 - No search.
